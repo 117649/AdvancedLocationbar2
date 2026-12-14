@@ -56,7 +56,7 @@ AdvancedLocationbar.UrlPresentation = class UrlPresentation {
         prePathHref += asciiHost;
       }
       prePathSubHref += asciiHost;
-      domain = host;
+      domain = asciiHost.startsWith("[") ? asciiHost : host;
       if (uri.port > -1) {
         port = ":" + uri.port;
         prePathHref += port;
