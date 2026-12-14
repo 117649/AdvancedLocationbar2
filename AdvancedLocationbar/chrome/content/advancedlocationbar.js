@@ -122,17 +122,29 @@ AdvancedLocationbar.UrlPresentation = class UrlPresentation {
     };
   }
 
+  queryNumber(value) {
+    try {
+      value = decodeURIComponent(value).trim();
+    } catch {
+      return null;
+    }
+    if (/^[+-]?\d+$/.test(value)) return BigInt(value);
+    const number = Number(value);
+    return value && Number.isFinite(number) ? number : null;
+  }
+
   changeQuery(plan, index, plus) {
     const current = plan.querySegments[index].value;
-    const separator = current.indexOf("=");
-    const key = separator > -1 ? current.substring(0, separator + 1) : "";
-    const number = separator > -1 ? current.substring(separator + 1) : current;
-    const changedValue = key + (plus ? Number(number) + 1 : Number(number) - 1);
+    const start = current.indexOf("=") + 1;
+    const number = this.queryNumber(current.slice(start));
+    if (number === null) return plan;
+    const step = typeof number == "bigint" ? 1n : 1;
+    const result = plus ? number + step : number - step;
     const { queryHref, querySegments } = this._planQuery(
       plan.file.href,
       plan.query,
       plan.querySegments.slice(index).map((segment, offset) =>
-        offset ? segment.value : changedValue),
+        offset ? segment.value : current.slice(0, start) + result),
       plan.querySegments.slice(0, index)
     );
     return {

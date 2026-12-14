@@ -287,7 +287,7 @@
       const separator = value.indexOf("=");
       key.value = separator > -1 ? value.substring(0, separator + 1) : value;
       number.value = separator > -1 ? value.substring(separator + 1) : "";
-      if (number.value && Number.isFinite(Number(number.value))) node.setAttribute("numeric", true);
+      if (this._urlPresentation.queryNumber(number.value) !== null) node.setAttribute("numeric", true);
       else node.removeAttribute("numeric");
     },
 
