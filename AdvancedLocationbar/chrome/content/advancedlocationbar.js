@@ -319,7 +319,7 @@ AdvancedLocationbar.FirefoxLocationbar = class FirefoxLocationbar {
       if (!this.urlbar.valueIsTyped && this.inputField.selectionStart == 0 &&
           this.inputField.selectionEnd == this.inputField.value.length) {
         try {
-          return this._decode(value).replace(/[()"\s]/g, escape);
+          return this._decode(value).replace(/[()"\s]/g, escape) || value;
         } catch (error) {}
       }
       return value;
