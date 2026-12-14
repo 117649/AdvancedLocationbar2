@@ -19,7 +19,9 @@ AdvancedLocationbar.UrlPresentation = class UrlPresentation {
       return null;
     }
 
-    const hideProtocol = trimURLs && !/^[a-z]*:/.test(value);
+    const www = trimURLs && /^https?:\/\/www\.(.*)$/.exec(untrimmedValue);
+    const hideWww = www && (www[1] === value || www[1] === value + "/");
+    const hideProtocol = trimURLs && (hideWww || !/^[a-z]*:/.test(value));
     let uri;
     try {
       if (hideProtocol) {
@@ -57,6 +59,11 @@ AdvancedLocationbar.UrlPresentation = class UrlPresentation {
       }
       prePathSubHref += asciiHost;
       domain = asciiHost.startsWith("[") ? asciiHost : host;
+      if (hideWww) {
+        if (subdomain) subdomain = subdomain.slice(4);
+        else domain = domain.slice(4);
+        if (!subdomain) prePathHref = prePathSubHref;
+      }
       if (uri.port > -1) {
         port = ":" + uri.port;
         prePathHref += port;
