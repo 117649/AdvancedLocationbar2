@@ -16,43 +16,43 @@
   border: none;
 }
 
-.textbox-presentation-segment-numbox > div {
-  display: flex;    
-  flex-direction: column;
-  justify-content: center;
+/* Leave room for a final spinner after the text, never between parameters. */
+.textbox-presentation-searchParam[numeric] + .textbox-presentation-pathFile {
+  min-width: calc(3ch + 2px);
+  flex-shrink: 0;
 }
 
 .textbox-presentation-searchParam[numeric] > .textbox-presentation-segment-numbox:hover {
-  border: 1px solid;
   position: relative;
-  margin-left: -1px;
-  margin-right: calc(-2ch - 1px);
-  background: transparent;
-  text-decoration: underline;
-  opacity: 0.75;
   z-index: 1;
-}
+  color: FieldText;
+  text-decoration: underline;
 
-.textbox-presentation-searchParam[numeric] > .textbox-presentation-segment-numbox:hover > div {
-  background-color: ghostwhite;
-  text-decoration: none !important;
-  display: flex;
-}
+  & > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline-start: -1px;
+    padding-inline: calc(max(100%, var(--spinner-offset, 0px)) + 1px) 1px;
+    outline: 1px solid;
+    outline-offset: -1px;
+    background-color: Field;
+  }
 
-.textbox-presentation-searchParam[numeric] > .textbox-presentation-segment-numbox:hover  .textbox-presentation-segment-numbutton {
-  display: flex;
-  width: 2ch; 
-  min-width: 2ch;
-  flex: 1 1 0%;
-  height: 1rem;
-}
+  & toolbarbutton {
+    width: 2ch;
+    min-width: 2ch;
+    flex: 1;
+    height: 1rem;
+    appearance: spinner-upbutton;
+  }
 
-.textbox-presentation-searchParam >.textbox-presentation-segment-numbox .textbox-presentation-segment-numbutton:nth-child(1){
-  appearance: spinner-upbutton;
-}
-
-.textbox-presentation-searchParam >.textbox-presentation-segment-numbox .textbox-presentation-segment-numbutton:nth-child(2){
-  appearance: spinner-downbutton;
+  & toolbarbutton:last-child {
+    appearance: spinner-downbutton;
+  }
 }
 
 .textbox-overflow-ellipsis ,
@@ -60,7 +60,7 @@
   -moz-margin-start: 1px;
 }
 
-.advancedlocationbar{
+.advancedlocationbar:not(:has([numeric] > .textbox-presentation-segment-numbox:hover)) {
   mask-image: linear-gradient(to left, transparent, black 3ch);
 }
 
@@ -90,7 +90,7 @@
 .textbox-presentation-prePath > .textbox-presentation-domain:not([value]) ~ .textbox-presentation-slash, 
 .textbox-presentation-pathFile[anonid="pathFileQ"] + .textbox-presentation-searchParam > .textbox-presentation-ampersand, 
 .textbox-presentation-prePathSub.hide-protocol > .textbox-presentation-protocol, 
-.textbox-presentation-segment-numbox  .textbox-presentation-segment-numbutton{ 
+.textbox-presentation-segment-numbox > div {
   display: none;
 }
 
