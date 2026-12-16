@@ -23,14 +23,13 @@
 }
 
 .textbox-presentation-searchParam[numeric] > .textbox-presentation-segment-numbox:hover {
-  border: 1px solid;
-  position: relative;
-  margin-left: -1px;
-  margin-right: calc(-2ch - 1px);
+  outline: 1px solid;
   background: transparent;
   text-decoration: underline;
-  opacity: 0.75;
-  z-index: 1;
+}
+
+.textbox-presentation-searchParam[numeric] > .textbox-presentation-segment-numbox:not(:hover) > div {
+  visibility: hidden;
 }
 
 .textbox-presentation-searchParam[numeric] > .textbox-presentation-segment-numbox:hover > div {
@@ -39,7 +38,7 @@
   display: flex;
 }
 
-.textbox-presentation-searchParam[numeric] > .textbox-presentation-segment-numbox:hover  .textbox-presentation-segment-numbutton {
+.textbox-presentation-searchParam[numeric] > .textbox-presentation-segment-numbox .textbox-presentation-segment-numbutton {
   display: flex;
   width: 2ch; 
   min-width: 2ch;
